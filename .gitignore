@@ -1,0 +1,13 @@
+/data/
+.venv/
+__pycache__/
+*.pyc
+frontend/node_modules/
+.qa/
+*.log
+.env
+*.db*
+config.json
+vault.json
+/release/
+
