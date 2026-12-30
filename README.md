@@ -198,3 +198,6 @@ Set-Location ..
 ```
 
 若要直接测试打包版，先将 `STAR_CHAT_EXE` 设为生成的 `release\StarChat.exe` 的绝对路径，再在 `frontend` 执行 `npm.cmd test`。发布目录包含可执行文件、Windows 包、源码包、第三方许可和 `SHA256SUMS.txt`。不要把本地 `data`、`.qa`、虚拟环境或密钥文件放入发布包。
+
+
+> 本项目由GPT 6.3 Astra辅助完成
