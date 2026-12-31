@@ -1,0 +1,193 @@
+/* Attachments, model routing and composer details */
+:root {--muted:#717386}
+.center {container-type:inline-size;container-name:workspace}
+.composerWrap {position:relative}
+.composer textarea:focus {box-shadow:none;border-color:transparent}
+.composer:focus-within {border-color:#b9a9f7;box-shadow:0 8px 32px #6444d113,0 0 0 3px #735afe0b}
+.composer textarea::placeholder {color:#898a9e}
+.composer textarea {max-height:22dvh}
+.composer .scrollDown,.composerWrap>.scrollDown {bottom:calc(100% + 10px);left:50%;translate:-50% 0;z-index:2}
+.uploadButton {height:32px;padding:0 9px;border-radius:8px;gap:6px;color:#5b5c74;font-size:13px;white-space:nowrap;flex:none}
+.uploadButton:hover:not(:disabled),.hasFiles .uploadButton {background:#f4f1ff;color:var(--deep)}
+.uploadButton:focus-visible,.fileFace:focus-visible {outline-offset:-2px}
+.enterHint {color:#818397;font-size:11px;white-space:nowrap;margin-right:3px}
+.welcome.hasFiles .welcomeInner {padding-bottom:clamp(16px,7vh,70px)}
+.welcome.hasFiles .sky {max-height:122px}
+.welcome.hasFiles .subtitle {margin-bottom:24px}
+.welcome.hasFiles .composer textarea {min-height:55px}
+.hasFiles .starters button svg {color:#785de6}
+.hasFiles .starters button:nth-child(2) svg {color:#159b86}
+.hasFiles .starters button:nth-child(3) svg {color:#4285e0}
+.send:disabled {background:#edeaf9;color:#998acb;box-shadow:none;opacity:1}
+.send:active:not(:disabled) {transform:scale(.96)}
+.dropOverlay {position:absolute;inset:8px 3% 26px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;pointer-events:none;z-index:4;border:2px dashed #a796f2;border-radius:22px;text-align:center;background:#faf9fff2;backdrop-filter:blur(4px);color:var(--deep);padding:18px}
+.dropOverlay b {font-size:19px;margin-top:6px}
+.dropOverlay span {color:var(--gray)}
+.fileTray {margin:0 2px 11px;max-height:34dvh;overflow:auto;overscroll-behavior:contain;padding:2px 1px}
+.fileTray>.error {font-size:12px;padding:6px 9px;margin-top:5px}
+.fileGrid {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(188px,100%),1fr));gap:8px;max-height:132px;overflow:auto;padding:1px}
+.fileCard {display:flex;align-items:center;min-width:0;min-height:56px;position:relative;border-radius:12px;border:1px solid #e6e5f1;background:#fbfbfe;overflow:hidden;transition:background .15s,border-color .15s}
+.fileCard:focus-within,.fileCard:hover {background:#f7f6ff;border-color:#c9bfef}
+.fileCard.failed {background:#fff7f6;border-color:#f3d3d9}
+.fileCard.failed small,.fileCard.failed .fileBadge {color:#bf414d}
+.fileCard.failed .fileBadge {background:#ffe9ea}
+.fileFace {display:flex;justify-content:flex-start;align-items:center;gap:10px;min-width:0;flex:1;text-align:left;padding:9px 4px 9px 10px;height:100%;border-radius:10px}
+.fileFace>span:last-child {display:grid;gap:3px;min-width:0}
+.fileFace b,.fileFace small {font-size:12.5px;font-weight:550;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.4;color:#39384e}
+.fileFace small {font-size:11px;font-weight:400;color:#74758b}
+.fileCard>.icon {width:24px;height:24px;margin-right:5px;color:#85859b;border-radius:6px}
+.fileCard>.icon:hover {background:#ebe5ff;color:var(--deep)}
+.fileCard progress {position:absolute;inset:auto 0 0;width:100%;height:3px;accent-color:var(--purple);border:none}
+.fileBadge,.fileThumb {width:35px;height:35px;display:inline-grid;place-items:center;object-fit:cover;flex:none;border-radius:9px;background:#eee8ff;color:#724dea}
+.fileBadge.pdf {background:#ffebeb;color:#d4484f}
+.fileBadge.xlsx {background:#def6ec;color:#0f896c}
+.fileBadge.docx,.fileBadge.image {background:#e4efff;color:#3172ce}
+.fileBadge.pptx {background:#ffeddc;color:#c35e28}
+.fileRouting {display:flex;align-items:center;justify-content:space-between;gap:7px;margin:9px 0 0;flex-wrap:wrap;font-size:12px;color:#707288}
+.scopeSwitch {display:inline-flex;align-items:center;gap:1px;background:#f2f2f8;padding:3px;border-radius:9px}
+.scopeSwitch button {border-radius:7px;padding:0 10px;height:24px;font-size:11.5px}
+.scopeSwitch button[aria-pressed=true] {color:var(--deep);background:white;box-shadow:var(--shade);font-weight:550}
+.routeDetails {font-size:12px;gap:5px;min-height:26px;padding:2px 5px;color:#64617b}
+.routeDetails:hover,.reuseFiles:hover {color:var(--deep);text-decoration:underline}
+.routeDetails svg {color:var(--purple)}
+.recipientList {overflow:auto;max-height:39dvh}
+.recipientList>div {display:flex;gap:10px;padding:10px 3px;border-top:1px solid var(--line);font-size:13px;align-items:center;overflow-wrap:anywhere}
+.recipientList svg {color:#079677}
+.recipientList small,.fileHeading small,.usageTable small {display:block;margin-top:2px}
+.savedFiles {display:flex;flex-direction:column;align-items:flex-end;margin:0 0 9px;gap:6px}
+.savedFiles .fileGrid {width:100%;display:flex;justify-content:flex-end;flex-wrap:wrap;max-height:none}
+.savedFiles .fileCard {width:min(214px,100%);max-width:100%;background:#f9f8ff}
+.savedFiles .fileFace {padding-right:12px}
+.reuseFiles {gap:5px;font-size:11.5px;padding:1px 4px;color:#767092}
+.fileHeading {display:flex;align-items:center;gap:13px;overflow-wrap:anywhere}
+.fileHeading .textBtn {margin-left:auto;padding:6px;flex:none}
+.previewSteps {display:flex;gap:3px;align-items:center;border-radius:9px;background:#f7f6fc;font-variant-numeric:tabular-nums;font-size:12px;color:#63607c}
+.previewSteps span {text-align:center;min-width:36px;white-space:nowrap}
+.filePreview .form {gap:18px}
+.filePreview .outline {text-decoration:none;align-items:center;justify-content:center;gap:7px}
+.filePreview pre,.imageCanvas,.filePlaceholder {background:#f8f8fc;border-radius:12px;border:1px solid var(--thin);max-height:53dvh;margin:0}
+.filePreview pre {padding:14px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;font-size:13.5px;tab-size:4}
+.imageCanvas {overflow:auto;overscroll-behavior:contain}
+.imageCanvas img {display:block;margin:auto;cursor:zoom-in;max-height:calc(53dvh - 2px);max-width:100%}
+.imageCanvas.original img {cursor:zoom-out;max-height:none;max-width:none}
+.filePlaceholder {display:flex;flex-direction:column;gap:8px;justify-content:center;align-items:center;padding:30px 14px;text-align:center}
+.filePlaceholder .fileBadge {width:46px;height:46px;border-radius:14px;margin-bottom:4px}
+.usageBtn {color:#676783;background:#f6f6fa;font-variant-numeric:tabular-nums}
+.usageTable {font-size:13px;font-variant-numeric:tabular-nums;overflow:auto;max-height:43dvh}
+.usageTable>div {display:grid;grid-template-columns:minmax(0,2.5fr) repeat(2,minmax(53px,1fr));gap:5px;align-items:center;text-align:right;border-bottom:1px solid var(--thin);padding:9px 4px;color:#48465e;overflow-wrap:anywhere}
+.usageTable>div:first-child {position:sticky;top:0;background:white;color:var(--muted);font-size:12px}
+.usageTable>div>:first-child {text-align:left}
+.usageTable small {font-size:11px}
+.nodeAttachmentNote,.tokensLine {background:#f6f4ff;border-radius:9px;color:#685594;font-size:12.5px;line-height:1.6;padding:8px 12px;overflow-wrap:anywhere}
+.nodePaperclip {display:inline-flex;gap:2px;align-items:center;margin-right:6px;color:#7758ce;vertical-align:middle}
+.branchFileList {display:flex;flex-wrap:wrap;gap:5px;margin:0 0 12px;align-items:center}
+.branchFileList span {font-size:11px;line-height:1.6;color:#6d6c85;background:#f5f4fa;border-radius:6px;overflow-wrap:anywhere;padding:3px 7px}
+.branchFileList .added {background:#e5f8f2;color:#18705e}
+.branchFileList .removed {background:#ffedf1;color:#ab3a50}
+.branchFileList svg {margin-right:4px}
+.tokensLine {background:#f5f7fb;color:#4f576f}
+.connections fieldset {margin:0;border:0;min-inline-size:0;gap:13px}
+.connections fieldset>.row>b {overflow-wrap:anywhere}
+.endpointPreview {background:#f6f5fc;border-radius:10px;padding:10px 12px;font-size:12px;margin-top:-4px}
+.endpointPreview>div {display:flex;gap:8px;align-items:baseline}
+.endpointPreview code {color:#4b4962;overflow-wrap:anywhere}
+.endpointPreview b {color:#7250da;font-size:11px}
+.endpointPreview small {font-size:11.5px;display:block;margin-top:4px}
+.connections .modalBody {overscroll-behavior:contain}
+.connections .connectMenu {min-width:0}
+.responseOptions {background:#f8f7ff;border-color:#ece8fc}
+.responseOptions b {color:var(--deep)}
+.responseOptions .grid2 {gap:8px}
+.responseOptions small {font-size:11.5px}
+.codeTools {display:flex;gap:3px;align-items:center;flex:none}
+.codeTools .textBtn {margin-left:5px}
+.codeTools [aria-pressed=true] {background:#eae3ff;color:var(--deep)}
+.code pre.wrapped,.code pre.wrapped code {white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+.code>div>span {min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.code pre:focus-visible {outline:2px solid #cfc2ff;outline-offset:-2px}
+.fileTray .fileGrid:has(.fileCard:only-child) {grid-template-columns:minmax(0,240px)}
+.fileTray .fileGrid:has(.fileCard:nth-child(2):last-child) {grid-template-columns:repeat(2,minmax(0,240px))}
+.fileTray .fileFace b {direction:ltr}
+.fileThumb {object-fit:contain}
+.branchUpload {display:flex;align-items:center;gap:14px;justify-content:space-between;color:var(--gray);font-size:13px}
+.branchUpload+.fileTray {margin:0}
+.fileTray .fileGrid {overscroll-behavior:contain}
+.fileSearch {position:relative}
+.fileSearch svg {position:absolute;left:12px;top:11px;color:var(--muted)}
+.fileSearch input:not([type=checkbox]) {padding-left:37px}
+.libraryList {max-height:46dvh;min-height:134px;overflow:auto;overscroll-behavior:contain}
+.libraryRow {border:1px solid transparent;border-bottom-color:var(--thin);padding:4px 9px;display:flex;align-items:center;gap:5px;border-radius:9px}
+.libraryRow.picked {border-color:#ded7fa;background:#f7f5ff}
+.libraryRow:hover {background:var(--panel)}
+.libraryRow label {cursor:pointer;padding:10px 5px}
+.libraryOrigin {width:36%;font-size:12px;text-align:right;color:#616178}
+.libraryOrigin b,.libraryOrigin small {display:block;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.libraryOrigin small {font-size:11px;margin-top:2px}
+.libraryEmpty {min-height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;color:var(--muted);font-size:13px}
+.libraryList>.textBtn {display:flex;padding:10px;margin:0 auto}
+.historyFiles>.modalBody>.form {gap:10px}
+.tools .libraryButton {margin-left:-7px}
+@container workspace (max-width:780px) {
+  .enterHint {display:none}
+  .uploadButton {padding:0 6px;font-size:12px}
+}
+@container workspace (max-width:560px) {
+  .uploadButton span {display:none}
+  .hasFiles .uploadButton span {display:inline-block;font-size:11px;white-space:nowrap}
+  .hasFiles .uploadButton {width:auto;gap:2px;padding:0 4px}
+  .hasFiles .tools .divider {display:none}
+  .tools .libraryButton {margin-left:0;width:26px}
+  .uploadButton {width:32px;height:34px;justify-content:center}
+  .fileTray .fileGrid {grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:175px}
+  .fileTray .fileCard {min-height:48px}
+  .fileTray .fileCard>.icon {margin-right:2px}
+  .fileTray .fileCard.failed {grid-column:1 / -1}
+  .fileTray .fileGrid:has(.fileCard:only-child) {grid-template-columns:minmax(0,1fr)}
+  .fileTray .fileFace {padding:7px 0 7px 7px}
+  .fileTray {margin:0 0 7px}
+  .savedFiles .fileCard {width:min(190px,calc(50% - 5px))}
+  .savedFiles .fileCard:only-child {width:190px}
+  .fileRouting {gap:3px;margin-top:7px}
+  .routeDetails {font-size:11px;padding-inline:3px}
+  .scopeSwitch button {padding:0 7px}
+  .fileFace {gap:7px;padding:8px 3px 8px 8px}
+  .fileFace b {font-size:12px}
+  .fileFace small {font-size:10px}
+  .fileBadge,.fileThumb {width:30px;height:30px;border-radius:8px}
+  .composer .selector {max-width:35%}
+  .hasFiles .starters {gap:6px;max-width:100%}
+  .hasFiles .starters button {min-width:auto;padding:0 8px;font-size:11px;gap:5px}
+  .aiLabel {gap:6px}
+  .aiLabel .trace {font-size:11px;padding:5px 6px}
+}
+@container workspace (max-width:355px) {
+  .fileTray .fileGrid {grid-template-columns:minmax(0,1fr)!important;max-height:159px}
+  .fileTray .fileCard {min-height:46px}
+  .fileRouting {font-size:10px}
+  .scopeSwitch button {padding-inline:5px}
+  .hasFiles .uploadButton svg {width:14px}
+  .hasFiles .tools .selector {max-width:32%}
+  .hasFiles .tools .selector svg:first-child {display:none}
+  .tools .divider {display:none}
+  .tools .libraryButton {width:23px}
+}
+@media(max-width:500px){
+  .connections .grid2 {grid-template-columns:minmax(0,1fr)}
+  .connections .form>.row {flex-wrap:wrap}
+  .filePreview .modalFoot {padding:10px}
+  .filePreview>.modalHead {gap:6px}
+  .fileHeading {gap:8px}
+  .fileHeading .textBtn {font-size:12px;gap:4px;padding-inline:0}
+  .checkStats b {font-size:18px}
+}
+@media(max-width:380px){
+  .filePreview>.modalHead>svg {display:none}
+  .previewSteps {font-size:11px;gap:0}
+}
+@media(max-height:610px){
+  .welcome.hasFiles .sky {max-height:80px}
+  .welcome.hasFiles .subtitle {margin:4px 0 14px}
+  .hasFiles .fileTray {max-height:28dvh}
+  .conversation:not(.welcome) .composerWrap {max-height:60dvh;overflow:auto}
+  .conversation:not(.welcome) .note {min-height:30px}
+}

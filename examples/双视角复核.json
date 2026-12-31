@@ -1,0 +1,32 @@
+{
+  "workflow": {"preset": "custom"},
+  "nodes": [
+    {
+      "id": "solution",
+      "stage": "可行方案",
+      "role": "member",
+      "prompt": "从目标、资源和时间限制出发，给出具体可执行的方案。列明需要核实的假设。"
+    },
+    {
+      "id": "counterpoint",
+      "stage": "独立反例",
+      "role": "member",
+      "prompt": "独立寻找最可能被忽略的反例和边界条件。给出不同的解决途径，并说明它在何种条件下更合适。"
+    },
+    {
+      "id": "review",
+      "stage": "对照复核",
+      "role": "reviewer",
+      "depends": ["solution", "counterpoint"],
+      "prompt": "逐条对照两份独立回答，列出可验证的共识、重要分歧和最低成本的验证步骤。\n$previous"
+    },
+    {
+      "id": "final",
+      "stage": "综合建议",
+      "role": "synthesizer",
+      "depends": ["solution", "counterpoint", "review"],
+      "prompt": "结合两份回答和复核结果，给出推荐方案、适用前提与一个可以马上做的验证动作。根据问题类型决定是否使用 Markdown 表格。\n$previous"
+    }
+  ],
+  "outputs": ["final"]
+}
