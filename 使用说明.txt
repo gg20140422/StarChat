@@ -1,5 +1,40 @@
 Star Chat 2.3.0  |  Windows x64
 
+【先选对下载文件】
+普通 Windows 用户请打开 Releases，展开 Assets，下载 Windows 完整包：
+https://github.com/gg20140422/StarChat/releases/latest
+本版直链：
+https://github.com/gg20140422/StarChat/releases/download/v2.3.0/StarChat-2.3.0-Windows-x64.zip
+
+将整个 ZIP 解压到可写目录，双击解压后文件夹中的 StarChat.exe。
+完整包已内置运行环境，无需安装 Python 或 Node.js，请保留其他随包文件。
+仓库 Code → Download ZIP、git clone，以及 Releases 自动附带的
+Source code (zip) / Source code (tar.gz) 都是源码，不包含 EXE。
+
+【如果你下载或克隆的是源码】
+仓库根目录就是运行目录：能看到 requirements.txt、star_chat 和两个 CMD 工具。
+先安装 Python 3.11 或更高版本，再在该目录的 PowerShell 中依次执行：
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+
+安装后，以下三个入口任选一个：
+.\.venv\Scripts\python.exe -m star_chat --desktop
+.\.venv\Scripts\python.exe -m star_chat --web
+.\.venv\Scripts\python.exe -m star_chat --cli
+
+--desktop 自动打开窗口；--web 只启动服务，请自行打开 http://127.0.0.1:8765/ 。
+请保留服务终端，按 Ctrl+C 停止。不要直接双击 star_chat 里的单个 .py 文件。
+
+Windows 也可双击 Star Chat.cmd（桌面）或 StarChat-CLI.cmd（命令行）。
+源码目录中的 CMD 需要先装好 Python 和依赖，优先使用本目录的 .venv，
+否则尝试系统 python；CMD 不内置运行环境。正常启动源码无需安装 Node.js。
+源码和 EXE 默认使用各自目录下的 data，账号配置由程序按需创建，
+不用预先找或手动编写 config.json，也不要把 API Key 写进源码。
+要共用已有数据，在任一启动命令末尾加 --data-dir "D:\StarChatData"，
+并让源码和 EXE 指向同一目录；此选项不会自动搬迁原有数据。
+
+【启动后的使用步骤】
+
 1. 将整个压缩包解压到有写入权限的文件夹，双击 StarChat.exe。
    如果没有自动打开窗口，可在浏览器访问 http://127.0.0.1:8765/ 。
    保持服务终端开启。退出时回到终端，按 Ctrl+C 停止服务。
@@ -16,8 +51,11 @@ Star Chat 2.3.0  |  Windows x64
    在「我的架构 → 导入架构」选择 examples 下的「双视角复核.json」试用示例。
    载入会先进入草稿，点「保存并应用」后才会用于下一次提问。
 
-3. 真实问答请进「模型连接 → 添加连接」，选协议，填写基础地址和模型 ID，
-   根据服务要求填入密钥。先测试连接，再选择是否应用到全部节点。
+3. 首次默认 Star Demo，仅演示流程。真实问答请进「模型连接 → 添加连接」，
+   选接口协议，填写服务商的基础地址（Base URL）、模型 ID 和 API Key，
+   根据服务要求选择认证方式。先测试连接，保存时选择应用到全部节点；
+   或在「架构工作室」为各节点分配连接和模型，再点「保存并应用」。
+   只添加连接、未应用到节点时，原来的节点仍会使用 Star Demo。
    付费接口按实际请求计费。建议先在输入框下方切到「单模型」试用。
    多个节点可使用同一连接下的不同模型，也可以混用多个服务。
    使用 OpenAI Responses 时，可填 https://api.openai.com/v1 或完整的 /v1/responses 地址。
@@ -46,7 +84,9 @@ Star Chat 2.3.0  |  Windows x64
    要换端口或数据位置，在本目录的 PowerShell 中执行
    .\StarChat.exe --desktop --port 9876 --data-dir "D:\StarChatData"
 
-6. 数据默认写在程序同级的 data 目录。可在「工作台设置」中复制配置路径。
+6. 数据默认写在 EXE 所在目录或源码根目录下的 data，程序会按需创建。
+   账号配置位于 data/profiles/<账号 ID>/config.json，访客账号 ID 是 guest。
+   可在「工作台设置」中复制实际配置路径，在界面设置即可，无需手工建文件。
    访客空间供本机共用。要分开存储会话和配置，请在左下角创建本地账号。
    关闭程序后再备份完整 data 文件夹。聊天记录和附件原件存储在本机，未加密。
    会话导出不包含原始文件。删除最后一个引用原件的对话，会一并删除本地保存的原件。

@@ -2,6 +2,12 @@
 
 一个本地运行的多模型聊天工作台。桌面窗口、Web 界面和 Python 命令行共用同一套编排引擎。指定相同的数据目录与账号后，可以在三个入口继续同一段对话。
 
+## 下载与启动入口
+
+**Windows 普通用户请到 [Releases 下载页面](https://github.com/gg20140422/StarChat/releases/latest)，展开 Assets，下载 `StarChat-2.3.0-Windows-x64.zip`。** 也可以直接下载[本版 Windows 完整包](https://github.com/gg20140422/StarChat/releases/download/v2.3.0/StarChat-2.3.0-Windows-x64.zip)。将整个 ZIP 解压到可写目录，再双击解压后文件夹中的 `StarChat.exe`。运行环境已内置，**无需安装 Python 或 Node.js**，请保留包内的说明、示例和工具。
+
+通过仓库的 Code → Download ZIP、`git clone`，或 Releases 自动提供的 **Source code (zip) / Source code (tar.gz)** 得到的是源码，里面没有 EXE。要直接使用，请下载上面的 Windows 完整包；要运行源码，请按下方[源码启动步骤](#python-源码与旧版迁移)安装依赖。仓库根目录就是源码运行目录，无需再寻找一层 `Code` 文件夹。
+
 [完整功能介绍与本版更新](发布介绍.md) · [历代更新](历代更新.md) · [示例架构](examples/双视角复核.json)
 
 **升级前**请先退出所有旧版进程并备份完整 `data` 目录。解压新版本后，用 `--data-dir` 指向原目录。首次启动会按需补建分支、附件和关联表，保留已有对话、架构与配置。早期没有关联记录的分支仍可独立打开，已拼进问题的文本附件仍属于原消息。请勿用旧版写入已有新附件的数据库，也请避免多个入口同时修改同一段生成中的对话。
@@ -33,7 +39,9 @@
 
 ## 接入真实模型
 
-左下角可先创建本地账号。打开「模型连接 → 添加连接」，选择协议、基础地址、模型 ID 和认证方式。
+第一次启动默认使用离线 **Star Demo**，不会自动连接真实模型。左下角可先创建本地账号，再打开「模型连接 → 添加连接」，选择接口协议，填写服务商的基础地址（Base URL）、模型 ID 和 API Key，按服务要求选择认证方式。点「测试连接」，保存时选择应用到全部节点；也可以在「架构工作室」中为各个节点分别指定连接和模型，再点「保存并应用」。只保存连接、未将其分配给节点时，原来的演示节点仍会使用 Star Demo。
+
+**首次使用无需手动创建 `config.json`，也无需把 API Key 写进 Python 源码。** 数据目录和账号配置由程序按需生成，在界面完成连接设置即可。数据与配置位置见下方[密钥和数据](#密钥和数据)。
 
 | 协议 | 基础地址示例 | 程序自动追加的路径 |
 | --- | --- | --- |
@@ -93,7 +101,7 @@
 
 ### 密钥和数据
 
-默认数据目录是 EXE 所在目录或源码项目根目录下的 `data`。两个目录不同，想共用数据请显式指定相同的 `--data-dir`。切换数据目录不会自动搬迁文件。
+默认数据目录是 EXE 所在目录或源码项目根目录下的 `data`，首次使用时按需生成账号配置 `data/profiles/<账号 ID>/config.json`。可在「工作台设置」中查看和复制实际配置路径。两个入口默认目录可能不同，源码和 EXE 想共用数据，请在启动时显式指定相同的 `--data-dir`。切换数据目录不会自动搬迁文件。
 
 | 相对路径 | 用途 |
 | --- | --- |
@@ -227,15 +235,26 @@
 
 ## Python 源码与旧版迁移
 
-使用 Python 3.11 或更高版本。源码包已包含编译好的网页资源，正常启动无需安装 Node.js。Windows PowerShell 示例在源码根目录运行。
+使用 Python 3.11 或更高版本。`git clone` 后先进入仓库根目录，也就是能看到 `requirements.txt`、`star_chat` 和两个 CMD 启动工具的目录。下载源码 ZIP 时，先完整解压并进入同样的目录。源码包已包含编译好的网页资源，正常启动无需安装 Node.js。以下 Windows PowerShell 命令都在源码根目录运行。
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m star_chat --desktop
 ```
 
-安装完成后也可以双击 `Star Chat.cmd` 打开桌面窗口。源码默认打开命令行，以下命令可以分别尝试。
+安装完成后，以下三个入口任选一个启动，分别是桌面窗口、浏览器工作台和终端聊天。
+
+```powershell
+.\.venv\Scripts\python.exe -m star_chat --desktop
+.\.venv\Scripts\python.exe -m star_chat --web
+.\.venv\Scripts\python.exe -m star_chat --cli
+```
+
+`--desktop` 会启动服务并自动打开窗口；`--web` 只启动服务，请自行用浏览器打开 http://127.0.0.1:8765/ 。保留运行中的终端，按 `Ctrl+C` 停止服务。不要直接运行 `star_chat` 文件夹里的单个 `.py` 文件，应在源码根目录使用上面的 `-m star_chat` 命令。
+
+Windows 也可以双击 `Star Chat.cmd` 打开桌面窗口，或双击 `StarChat-CLI.cmd` 打开命令行。**源码目录中的这两个 CMD 需要先安装 Python 和依赖**，它们会优先使用当前目录的 `.venv`，否则尝试系统的 `python`；CMD 本身不内置运行环境。源码目录没有 `StarChat.exe` 属于正常情况。
+
+源码默认不带模型密钥和个人配置。第一次启动会按需创建 `data`，在界面「模型连接」中完成配置后即可使用，详见[接入真实模型](#接入真实模型)。以下命令还可用于指定端口、共用数据或加载已有配置。
 
 ```powershell
 .\.venv\Scripts\python.exe snippet.py
@@ -278,7 +297,7 @@ Set-Location ..
 
 ### 本地工作区与 GitHub 文件
 
-整理后的工作区中，`Code` 是日常开发目录，`.venv` 放开发依赖，`.qa` 保存测试记录，`.build` 保存构建产物，`.archive` 保存整理前的核对信息。请在 `Code` 中运行上面的构建命令。
+本节描述维护者自己的完整工作区布局。通过 `git clone` 或源码 ZIP 获得的项目，直接在仓库根目录运行上面的命令即可，无需创建 `Code`、`own` 或 `github` 文件夹。只有在维护者的完整工作区中，`Code` 才是日常开发目录，`.venv` 放开发依赖，`.qa` 保存测试记录，`.build` 保存构建产物，`.archive` 保存整理前的核对信息；该布局下在 `Code` 中运行构建命令。
 
 脚本在同时检测到同级的 `own`、`github/code` 和 `github/release` 后，会按以下位置输出。
 
